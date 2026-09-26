@@ -1,20 +1,25 @@
 # Lung Nodule Classifier — LUNA16
 
-**Status: in progress.** This README describes exactly what's built and what isn't — nothing here is overstated.
+**Status: in progress (data-acquisition stage).** This README describes exactly what is built and what isn't — nothing here is overstated.
 
 ## What this is
 
-An end-to-end CT lung nodule classifier built on the LUNA16 dataset (a curated subset of LIDC-IDRI with candidate annotations and a standard FROC evaluation protocol).
+A CT lung nodule classifier built on the LUNA16 dataset, a curated subset of LIDC-IDRI: 888 CT scans with 1,186 annotated nodules (≥3 mm), a list of candidate locations, and a standard FROC evaluation protocol. The scans are distributed as MetaImage files (`.mhd` header + `.raw` voxel data), not DICOM.
+
+The task is LUNA16's **false-positive reduction** task: for each candidate location, decide whether it is a nodule or not.
 
 ## What's done
 
-- **DICOM preprocessing** — parsing raw CT scans, Hounsfield-unit windowing to normalize tissue density values, and extracting fixed-size patches centered on candidate nodule locations.
+- Project design and evaluation plan (below)
+- Dataset acquisition from the official LUNA16 Zenodo records: [update this line to "complete — all 10 subsets downloaded and MD5-verified" once true; until then, "in progress"]
 
 ## What's next
 
+- **Preprocessing** — load each scan with SimpleITK, convert annotation coordinates from world (mm) to voxel indices using the scan's origin, spacing and direction, resample to isotropic spacing, clip intensities to a lung Hounsfield-unit window, and extract fixed-size patches centered on each candidate.
+- **Scan-level cross-validation** — the 10 LUNA16 subsets are used as the 10 folds, so candidates from one scan never appear in both training and test data.
 - **Classical baseline first** — a PyRadiomics feature set plus gradient boosting, deliberately built *before* any deep learning. The CNN trained afterward has to beat this baseline to justify its added complexity — if it doesn't, that's a reportable finding, not a failure.
-- **CNN training**, evaluated by FROC (the standard free-response ROC metric for nodule detection — sensitivity at fixed false-positive rates per scan).
-- **Deployment**: FastAPI behind Docker, with CI and drift monitoring, mirroring the pattern already built and shipped in the [TCGA-LUAD project](../tcga-luad-survival-analysis).
+- **CNN training**, evaluated with the official LUNA16 FROC protocol: sensitivity at 1/8, 1/4, 1/2, 1, 2, 4 and 8 false positives per scan, summarised as the CPM score (the average of those seven sensitivities).
+- **Deployment**: FastAPI behind Docker, with CI and drift monitoring, mirroring the pattern already built and shipped in the TCGA-LUAD project (see [github.com/Dhritirajkalitacolab](https://github.com/Dhritirajkalitacolab)).
 
 ## Why the baseline-before-CNN order
 
@@ -22,6 +27,6 @@ The same discipline used on the TCGA-LUAD project — never assert a model works
 
 ## Stack (planned in full)
 
-Python · PyRadiomics · scikit-learn (gradient boosting) · PyTorch (CNN) · Docker · FastAPI
+Python · SimpleITK · PyRadiomics · scikit-learn (gradient boosting) · PyTorch (CNN) · Docker · FastAPI
 
 **Research/portfolio use only.**
