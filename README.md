@@ -1,6 +1,6 @@
 # Lung Nodule Classifier — LUNA16
 
-**Status: in progress (data-acquisition stage).** This README describes exactly what is built and what isn't — nothing here is overstated.
+**Status: in progress (data acquired and verified; preprocessing not started).** This README describes exactly what is built and what isn't — nothing here is overstated.
 
 ## What this is
 
@@ -11,7 +11,10 @@ The task is LUNA16's **false-positive reduction** task: for each candidate locat
 ## What's done
 
 - Project design and evaluation plan (below)
-- Dataset acquisition from the official LUNA16 Zenodo records: [update this line to "complete — all 10 subsets downloaded and MD5-verified" once true; until then, "in progress"]
+- Dataset acquisition from the official LUNA16 Zenodo records: complete — all 10 subsets downloaded and MD5-verified
+  - Sources: "LUNA16 Part 1/2" (version 3, doi:10.5281/zenodo.3723295) for `subset0`–`subset6` and the label files; "LUNA16 Part 2/2" for `subset7`–`subset9`
+  - All 14 downloaded files (`subset0`–`subset9`, `annotations.csv`, `candidates_V2.zip`, `evaluationScript.zip`, `seg-lungs-LUNA16.zip`) match the MD5 checksums published on Zenodo
+  - `subset0` unpacked: 89 scans (178 `.mhd` + `.raw` files)
 
 ## What's next
 
