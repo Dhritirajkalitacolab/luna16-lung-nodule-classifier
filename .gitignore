@@ -1,0 +1,9 @@
+*.mhd
+*.raw
+*.dcm
+*.nii.gz
+data/
+*.pth
+__pycache__/
+.ipynb_checkpoints/
+
